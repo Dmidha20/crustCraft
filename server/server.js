@@ -4,20 +4,14 @@ const db = require("./db");
 
 const Pizza = require("./models/pizzaModel");
 const app = express();
-
 app.use(express.json());
+
+const pizzasRoute = require("./routes/pizzaRoutes");
+
+app.use("/api/pizzas/", pizzasRoute);
 
 app.get("/", (req, res) => {
   res.send("Server Working");
-});
-
-app.get("/getpizzas", async (req, res) => {
-  try {
-    const pizzas = await Pizza.find();
-    res.send(pizzas);
-  } catch (err) {
-    console.log(err);
-  }
 });
 
 const port = process.env.PORT || 8000;

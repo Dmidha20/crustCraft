@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const mongoURL = process.env.MONGO_URI;
+console.log(process.env.MONGO_URI);
 
 mongoose.connect(mongoURL);
 

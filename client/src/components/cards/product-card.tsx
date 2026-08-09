@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { Pizza, Variant } from "../../modules/home/types";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../../actions/cartActions";
 
 type ProductCardProps = {
   product: Pizza;
@@ -10,8 +12,15 @@ const ProductCard = ({ product, onSelect }: ProductCardProps) => {
   const [selectedVariant, setSelectedVariant] = useState<Variant>(
     product.varients[0],
   );
+  const [selectedQty, setSelectedQty] = useState(1);
 
+  const dispatch = useDispatch<any>();
   const price = product.prices[0][selectedVariant];
+
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    dispatch(addToCart(product, selectedQty, selectedVariant));
+  };
 
   return (
     <div
@@ -72,7 +81,11 @@ const ProductCard = ({ product, onSelect }: ProductCardProps) => {
               Qty
             </label>
 
-            <select className="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm outline-none transition focus:border-orange-500">
+            <select
+              className="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm outline-none transition focus:border-orange-500"
+              value={selectedQty}
+              onChange={(e) => setSelectedQty(Number(e.target.value))}
+            >
               {Array.from({ length: 10 }, (_, index) => (
                 <option key={index + 1} value={index + 1}>
                   {index + 1}
@@ -84,7 +97,10 @@ const ProductCard = ({ product, onSelect }: ProductCardProps) => {
 
         {/* Button */}
         <div className="mt-auto pt-2">
-          <button className="w-full rounded-xl bg-orange-500 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 active:scale-95">
+          <button
+            className="w-full rounded-xl bg-orange-500 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 active:scale-95"
+            onClick={handleAddToCart}
+          >
             Add to Cart
           </button>
         </div>

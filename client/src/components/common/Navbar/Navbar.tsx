@@ -1,4 +1,9 @@
+import { useSelector } from "react-redux";
+import { PATH_DASHBOARD } from "../../../routes";
+import { Link } from "react-router-dom";
+
 const Navbar = () => {
+  const cartState = useSelector((state: any) => state.cartReducer);
   return (
     <nav className="flex justify-between items-center px-8 py-4 shadow-md ">
       <h1 className="text-xl font-semibold">🍕CrustCraft</h1>
@@ -9,7 +14,9 @@ const Navbar = () => {
         </li>
 
         <li>
-          <a>Cart</a>
+          <Link to={PATH_DASHBOARD.cart}>
+            Cart {cartState.cartItems.length}
+          </Link>
         </li>
       </ul>
     </nav>

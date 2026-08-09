@@ -1,14 +1,8 @@
-import "./App.css";
-import { Navbar } from "./components/common/Navbar/Navbar";
-import { HomePage } from "./modules/home";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./routes";
 
 function App() {
-  return (
-   <>
-  <Navbar />
-  <HomePage />
-</>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
