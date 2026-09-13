@@ -65,6 +65,7 @@ const ProductCard = ({ product, onSelect }: ProductCardProps) => {
 
             <select
               value={selectedVariant}
+              onClick={(e) => e.stopPropagation()}
               onChange={(e) => setSelectedVariant(e.target.value as Variant)}
               className="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm outline-none transition focus:border-orange-500"
             >
@@ -84,6 +85,7 @@ const ProductCard = ({ product, onSelect }: ProductCardProps) => {
             <select
               className="w-full rounded-lg border border-gray-300 bg-white px-2 py-1.5 text-sm outline-none transition focus:border-orange-500"
               value={selectedQty}
+              onClick={(e) => e.stopPropagation()}
               onChange={(e) => setSelectedQty(Number(e.target.value))}
             >
               {Array.from({ length: 10 }, (_, index) => (

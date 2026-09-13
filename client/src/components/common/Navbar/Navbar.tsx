@@ -6,7 +6,9 @@ const Navbar = () => {
   const cartState = useSelector((state: any) => state.cartReducer);
   return (
     <nav className="flex justify-between items-center px-8 py-4 shadow-md ">
-      <h1 className="text-xl font-semibold">🍕CrustCraft</h1>
+      <Link to={PATH_DASHBOARD.root} className="text-xl font-semibold">
+        🍕CrustCraft
+      </Link>
 
       <ul className="flex  gap-4">
         <li>
